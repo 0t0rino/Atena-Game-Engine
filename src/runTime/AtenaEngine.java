@@ -1,5 +1,6 @@
 package runTime;
 
+import core.GameLoop;
 import core.Time;
 import render.Render;
 import render.Window;
@@ -14,6 +15,8 @@ public class AtenaEngine {
     private Render render;
     private Time time;
 
+    private GameLoop gameLoop;
+
     public void run(){
 
         loadSystems();
@@ -24,6 +27,7 @@ public class AtenaEngine {
 
         initializeWindow(1600, 900);
         initializeTime();
+        initializeGameLoop();
 
     }
 
@@ -52,5 +56,9 @@ public class AtenaEngine {
     private void initializeTime(){
         time = new Time();
         time.initialize();
+    }
+    private void initializeGameLoop(){
+        gameLoop = new GameLoop(time, render);
+        gameLoop.start();
     }
 }
