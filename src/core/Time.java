@@ -9,7 +9,7 @@ package core;
  * @author 0t0rino
  * @since 1.0
  */
-public class Timer {
+public class Time {
 
     private double deltaTime;
     private long lastTime;
