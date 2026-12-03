@@ -1,7 +1,8 @@
 package runTime;
 
-import Render.Render;
-import Render.Window;
+import core.Time;
+import render.Render;
+import render.Window;
 
 /**
  * @since 1.0
@@ -9,8 +10,9 @@ import Render.Window;
  */
 public class AtenaEngine {
 
-    Window window;
-    Render render;
+    private Window window;
+    private Render render;
+    private Time time;
 
     public void run(){
 
@@ -21,6 +23,7 @@ public class AtenaEngine {
     private void loadSystems(){
 
         initializeWindow(1600, 900);
+        initializeTime();
 
     }
 
@@ -34,7 +37,6 @@ public class AtenaEngine {
      * @param height desired window height in pixels
      */
     private void initializeWindow(int width, int height){
-
         render = new Render();
         window = new Window();
 
@@ -42,7 +44,13 @@ public class AtenaEngine {
         window.show();
 
         render.initialize();
-
+        render.render();
     }
-
+    /**
+     * Initializes the application's time system.
+     */
+    private void initializeTime(){
+        time = new Time();
+        time.initialize();
+    }
 }
