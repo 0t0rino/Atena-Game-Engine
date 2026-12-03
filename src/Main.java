@@ -1,6 +1,8 @@
+import runTime.AtenaEngine;
+
 void main(String[] args) {
 
-    Program program = new Program();
-    program.run();
+    AtenaEngine atenaEngine = new AtenaEngine();
+    atenaEngine.run();
 
 }
